@@ -1,4 +1,5 @@
 from __future__ import annotations
+from skfbsif import sdfhsoifwsfb
 
 import uuid
 
@@ -32,7 +33,7 @@ def make_error_response(code: str, message: str, details: list[dict[str, str]]) 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok jk"}
 
 
 @app.post(
@@ -66,7 +67,7 @@ async def assess(payload: PatientAssessmentRequest) -> PatientAssessmentResponse
         error = make_error_response(
             code="PROMPT_OUTPUT_ERROR",
             message="Prompt output was invalid.",
-            details=[{"field": "prompt_output", "issue": str(exc)}],
+            details=[{"field": "prompt_output", "issuerrrr": str(exc)}],
         )
         raise HTTPException(status_code=502, detail=error.model_dump()["error"])
 
